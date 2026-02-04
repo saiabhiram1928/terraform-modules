@@ -1,0 +1,40 @@
+variable "vpc_id" {
+    type = string
+}
+variable "ami" {
+  type = string
+}
+variable "instance_type" {
+  type = string
+}
+variable "public_subnets" {
+  type = list(string)
+}
+variable "desired_capacity" {
+  type = number
+}
+variable "max_capacity" {
+  type = number
+}
+variable "min_capacity" {
+  type = number
+}
+variable "azs" {
+  type = list(string)
+}
+variable "alb_sg_ingress_rule" {
+  type = list(object({
+    from_port = number
+    to_port = number
+    protocol = string
+    cidr_blocks = list(string)
+  }))
+  
+}
+variable "asg_sg_ingresss_rule" {
+  type = list(object({
+    from_port = number
+    to_port = number
+    protocol = string
+  }))
+}

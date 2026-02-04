@@ -1,0 +1,9 @@
+#!/bin/bash
+sudo yum update -y
+sudo yum install -y httpd
+sudo systemctl start httpd
+sudo systemctl enable httpd
+cd /var/www/html/
+sudo touch index.html
+sudo chmod 777 index.html
+echo "<h1>Hello World from $(hostname -f)</h1>" | sudo tee /var/www/html/index.html
